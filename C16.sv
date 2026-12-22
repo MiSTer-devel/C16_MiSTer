@@ -376,7 +376,7 @@ gen_rom #("rtl/roms/3-plus-1_low.mif") funcl
 	.rdclock(clk_sys),
 	.rdaddress(c16_addr[13:0]),
 	.q(fl_dout),
-	.cs(~cs0 && roml==2)
+	.cs(~cs0 && roml==1)
 );
 
 // Func high
@@ -391,7 +391,7 @@ gen_rom #("rtl/roms/3-plus-1_high.mif") funch
 	.rdclock(clk_sys),
 	.rdaddress(c16_addr[13:0]),
 	.q(fh_dout),
-	.cs(~cs1 && romh==2 && ~kern)
+	.cs(~cs1 && romh==1 && ~kern)
 );
 
 // Cart low
@@ -406,7 +406,7 @@ gen_rom cart_l
 	.rdclock(clk_sys),
 	.rdaddress(c16_addr[13:0]),
 	.q(cartl_dout),
-	.cs(~cs0 && cartl && roml==1)
+	.cs(~cs0 && cartl && roml==2)
 );
 
 // Cart high
@@ -421,7 +421,7 @@ gen_rom cart_h
 	.rdclock(clk_sys),
 	.rdaddress(c16_addr[13:0]),
 	.q(carth_dout),
-	.cs(~cs1 && carth && romh==1 && ~kern)
+	.cs(~cs1 && carth && romh==2 && ~kern)
 );
 
 wire cart_reset = model & ioctl_download & load_crt;
